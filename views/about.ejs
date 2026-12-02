@@ -1,0 +1,22 @@
+<html lang="en">
+<%- include("./partials/head.ejs") %>
+
+<body>
+  <%- include("./partials/nav.ejs") %>
+  <main class="about-page">
+    <div class="about-page__intro">
+      <a class="back-link" href="/blogs">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M16 10H5m4.5-4.5L5 10l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to the journal
+      </a>
+      <h1>A journal by Shogun Digital LLP.</h1>
+      <p>This is a home for stories, observations, and perspectives published by Shogun Digital LLP.</p>
+    </div>
+    <div class="about-page__body">
+      <p>Each story begins with a title and a short introduction, then opens into the full piece. Start with the featured post on the journal page or browse the archive to find another place to begin.</p>
+      <a class="text-link" href="/blogs">Read the journal <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </main>
+  <%- include("./partials/footer.ejs") %>
+</body>
+</html>

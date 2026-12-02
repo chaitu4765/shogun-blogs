@@ -1,0 +1,50 @@
+<html lang="en">
+<%- include("./partials/head.ejs") %>
+
+<body>
+  <%- include("./partials/nav.ejs") %>
+  <main class="article-page">
+    <div class="article-shell">
+      <a class="back-link" href="/blogs">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M16 10H5m4.5-4.5L5 10l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        All stories
+      </a>
+      <article>
+        <header class="article-header">
+          <p class="article-header__byline">Shogun Digital LLP <span aria-hidden="true">·</span> <time datetime="<%= new Date(blog.createdAt).toISOString() %>"><%= new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(blog.createdAt) %></time></p>
+          <h1><%= blog.title %></h1>
+          <p class="article-header__snippet"><%= blog.snippet %></p>
+        </header>
+        <div class="article-copy"><%= blog.body %></div>
+        <div class="article-actions">
+          <a class="text-link" href="/blogs">Back to the journal <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="delete-button" type="button" data-delete-story="<%= blog._id %>">Delete story</button>
+        </div>
+        <p class="delete-status" aria-live="polite"></p>
+      </article>
+    </div>
+  </main>
+  <%- include("./partials/footer.ejs") %>
+  <script>
+    const deleteButton = document.querySelector('[data-delete-story]');
+    const deleteStatus = document.querySelector('.delete-status');
+
+    if (deleteButton && deleteStatus) {
+      deleteButton.addEventListener('click', async () => {
+        deleteButton.disabled = true;
+        deleteStatus.textContent = 'Deleting story…';
+
+        try {
+          const response = await fetch(`/blogs/${deleteButton.dataset.deleteStory}`, { method: 'DELETE' });
+          if (!response.ok) throw new Error('Delete failed');
+          const result = await response.json();
+          window.location.assign(result.redirect);
+        } catch {
+          deleteButton.disabled = false;
+          deleteStatus.textContent = 'The story could not be deleted. Please try again.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

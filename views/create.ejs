@@ -1,0 +1,39 @@
+<html lang="en">
+<%- include("./partials/head.ejs") %>
+
+<body>
+  <%- include("./partials/nav.ejs") %>
+  <main class="form-page">
+    <div class="form-page__intro">
+      <a class="back-link" href="/blogs">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M16 10H5m4.5-4.5L5 10l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to the journal
+      </a>
+      <h1>Write a new story.</h1>
+      <p>Give it a title, a short introduction, and room to unfold.</p>
+    </div>
+    <form class="story-form" action="/blogs" method="POST">
+      <div class="field">
+        <label for="title">Story title</label>
+        <input type="text" id="title" name="title" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="snippet">Short introduction</label>
+        <textarea id="snippet" name="snippet" rows="3" required></textarea>
+        <p class="field__hint">A sentence or two to help readers find their way in.</p>
+      </div>
+      <div class="field">
+        <label for="body">Story</label>
+        <textarea class="story-form__body" id="body" name="body" rows="12" required></textarea>
+      </div>
+      <div class="story-form__actions">
+        <button class="button button--accent" type="submit">
+          Publish story
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </form>
+  </main>
+  <%- include("./partials/footer.ejs") %>
+</body>
+</html>
